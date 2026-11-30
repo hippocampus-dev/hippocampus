@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- deployment.yaml
+- horizontal_pod_autoscaler.yaml
+- pod_disruption_budget.yaml
+- service.yaml
+images:
+- digest: sha256:f4e3ae9c5472dddac5bbd836c1c9acc22d5c87ecb26b2c0995e48a40a95c0c30
+  name: ghcr.io/hippocampus-dev/hippocampus/csviewer
+  newName: ghcr.io/hippocampus-dev/hippocampus/csviewer

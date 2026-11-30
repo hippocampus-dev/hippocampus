@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>hippocampus</title>
+    <link rel="stylesheet" href="automation.css">
+</head>
+<body>
+    <h1>Automation</h1>
+    <section>
+        <div>
+            <label for="template">Template</label>
+            <select id="template"></select>
+        </div>
+        <div>
+            <label for="csv">CSV</label>
+            <input type="file" id="csv" accept=".csv,text/csv">
+        </div>
+        <p id="columns"></p>
+    </section>
+    <section id="settings" hidden>
+        <div>
+            <span>Rows</span>
+            <span id="count"></span>
+        </div>
+        <div>
+            <label for="concurrency">Concurrency</label>
+            <input type="number" id="concurrency" min="1" value="4">
+        </div>
+        <div>
+            <label for="timeout">Timeout (ms)</label>
+            <input type="number" id="timeout" min="1" placeholder="Unlimited">
+        </div>
+        <div>
+            <button type="button" id="run">Run</button>
+            <button type="button" id="download" disabled>Download</button>
+            <button type="button" id="copy" disabled>Copy</button>
+            <button type="button" id="cancel" disabled>Cancel</button>
+        </div>
+    </section>
+    <table id="rows"></table>
+    <script type="module" src="automation.js"></script>
+</body>
+</html>

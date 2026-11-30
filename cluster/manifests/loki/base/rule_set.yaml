@@ -1,0 +1,12 @@
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: kube-apiserver.alerts.rules
+spec:
+  rulerServiceRef:
+    name: loki-ruler
+    namespace: loki
+  type: loki
+  configMapRef:
+    name: kube-apiserver.alerts.rules
+    key: kube-apiserver.alerts.rules

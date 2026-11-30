@@ -1,0 +1,25 @@
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: tetragon-metrics.alerts.rules
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: tetragon-metrics.alerts.rules
+    key: tetragon-metrics.alerts.rules
+---
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: tetragon-logs.alerts.rules
+spec:
+  rulerServiceRef:
+    name: loki-ruler
+    namespace: loki
+  type: loki
+  configMapRef:
+    name: tetragon-logs.alerts.rules
+    key: tetragon-logs.alerts.rules

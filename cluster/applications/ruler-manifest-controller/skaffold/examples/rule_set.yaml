@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: example.rules
+  namespace: skaffold-ruler-manifest-controller
+data:
+  example.rules: |
+    groups:
+      - name: example
+        rules:
+          - alert: ExampleAlwaysFiring
+            annotations:
+              message: |
+                Example alert is firing.
+            expr: |
+              vector(1)
+            for: 1m
+            labels:
+              severity: warning
+---
+apiVersion: skaffold.ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: example
+  namespace: skaffold-ruler-manifest-controller
+spec:
+  rulerServiceRef:
+    name: skaffold-mimir
+    namespace: skaffold-ruler-manifest-controller
+  type: mimir
+  configMapRef:
+    name: example.rules
+    key: example.rules

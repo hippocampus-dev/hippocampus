@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+set -Eeo pipefail
+trap 'echo "exit $?: $BASH_COMMAND(line $LINENO)" >&2' ERR
+
+readonly STATE_FILE="${XDG_RUNTIME_DIR:-/tmp}/effect-bypass"
+readonly OUTPUT_EFFECT_FILTERS=(compressor_0 autogain_0 compressor_1 limiter_0)
+
+if [ -f "$STATE_FILE" ] && [ "$(cat "$STATE_FILE")" = "1" ]; then
+  enabled=1.0
+  bypass=2
+  message="Effects enabled"
+else
+  enabled=0.0
+  bypass=1
+  message="Effects bypassed"
+fi
+
+params=""
+for filter in "${OUTPUT_EFFECT_FILTERS[@]}"; do
+  params+="\"${filter}:enabled\" ${enabled} "
+done
+
+ids=$(pw-dump | jq -re '.[] | select((.info.props["filter.smart"] | tostring) == "true" and .info.props["media.class"] == "Audio/Sink") | .id')
+for id in $ids; do
+  pw-cli set-param "$id" Props "{ params = [ ${params}] }"
+done
+
+easyeffects -b "$bypass"
+echo "$bypass" > "$STATE_FILE"
+notify-send "Effect" "$message"
