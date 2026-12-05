@@ -466,10 +466,10 @@ workflows:
     '.github/workflows/10_triage-dependabot.yaml': []
     '.github/workflows/10_triage-loganomaly.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'anthropics/claude-code-action@v1.0.289'
+        - 'anthropics/claude-code-action@v1.0.292'
     '.github/workflows/20_agent.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/20_armyknife.yaml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/20_confidant.yaml':
@@ -478,7 +478,7 @@ workflows:
         - 'dtolnay/rust-toolchain@master'
     '.github/workflows/20_email.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/20_fuse-csi-driver.yaml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/20_github-actions-runner-controller.yaml':
@@ -493,7 +493,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/configure-pages@v6.0.0'
         - 'actions/deploy-pages@v5.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'actions/upload-pages-artifact@v5.0.0'
     '.github/workflows/20_plugin.yaml':
         - 'actions/checkout@v7.0.1'
@@ -503,13 +503,13 @@ workflows:
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'android-actions/setup-android@v4.0.4'
         - 'dtolnay/rust-toolchain@master'
     '.github/workflows/20_taurin.yaml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'dtolnay/rust-toolchain@master'
         - 'ilammy/msvc-dev-cmd@v1.13.0'
         - 'tauri-apps/tauri-action@v1.0.0'
@@ -519,7 +519,7 @@ workflows:
         - 'dtolnay/rust-toolchain@master'
     '.github/workflows/20_workers.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/40_alerthandler.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
@@ -529,7 +529,7 @@ workflows:
     '.github/workflows/40_chrome-devtools-protocol-server.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/40_connectracer.yaml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/40_cortex-api.yaml':
@@ -540,7 +540,7 @@ workflows:
         - 'actions/setup-python@v7.1.0'
     '.github/workflows/40_csviewer.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/40_distribution-scheduler.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
@@ -552,7 +552,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/40_extension.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/40_fuse-csi-driver.yaml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/40_gateway-proxy.yaml':
@@ -576,7 +576,7 @@ workflows:
         - 'actions/setup-go@v7.1.0'
     '.github/workflows/40_pianify.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/40_plugin.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
@@ -595,10 +595,10 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/40_sheethub.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/40_sheetserver.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/40_slack-logger-explain.yaml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/40_slack-logger.yaml':
@@ -878,13 +878,13 @@ workflows:
     '.github/workflows/claude-auto-fix-ci.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
-        - 'anthropics/claude-code-action@v1.0.289'
+        - 'anthropics/claude-code-action@v1.0.292'
     '.github/workflows/claude-code-review.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'anthropics/claude-code-action@v1.0.289'
+        - 'anthropics/claude-code-action@v1.0.292'
     '.github/workflows/claude.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'anthropics/claude-code-action@v1.0.289'
+        - 'anthropics/claude-code-action@v1.0.292'
     '.github/workflows/reusable_dynamic-runner.yaml':
         - 'actions/github-script@v9.0.0'
     '.github/workflows/reusable_issue-github-token.yaml': []
@@ -960,9 +960,9 @@ dependencies:
         commit: 'sha1-53b83947a5a98c8d113130e565377fae1a50d02f'
         owner_id: 44036562
         repo_id: 189476904
-    'actions/setup-node@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
     'actions/setup-python@v7.1.0':
@@ -992,9 +992,9 @@ dependencies:
         commit: 'sha1-be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd'
         owner_id: 69522701
         repo_id: 286780795
-    'anthropics/claude-code-action@v1.0.289':
-        ref: 'v1.0.289'
-        commit: 'sha1-eb56b6666facdbd501035f4a0269d8caee2e7a8b'
+    'anthropics/claude-code-action@v1.0.292':
+        ref: 'v1.0.292'
+        commit: 'sha1-9f8ede8e419ef9c96137a6e6da7e943d25a08412'
         owner_id: 76263028
         repo_id: 986421638
         uses:
