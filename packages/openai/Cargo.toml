@@ -1,0 +1,28 @@
+[package]
+name = "openai"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+hyper = { version = "1.8.1", features = ["client", "http1", "http2"] }
+hyper-util = { version = "0.1.19", features = ["client-legacy", "http1", "http2", "tokio"] }
+http-body-util = { version = "0.1.3" }
+rustls = { version = "0.23.35", optional = true }
+hyper-rustls = { version = "0.27.7", features = ["http2"], optional = true }
+openssl = { version = "0.10.38", optional = true }
+hyper-openssl = { version = "=0.10.2", features = ["client-legacy", "tokio"], optional = true }
+tracing = { version = "0.1.37" }
+tracing-opentelemetry = { version = "0.30.0" }
+opentelemetry = { version = "0.29.0" }
+serde = { version = "1.0.127", features = ["derive"] }
+futures = { version = "0.3" }
+async-stream = { version = "0.3.5" }
+
+retry = { path = "../retry" }
+error = { path = "../error" }
+
+[features]
+default = ["use-rustls"]
+use-rustls = ["rustls", "hyper-rustls"]
+use-openssl = ["openssl", "hyper-openssl"]
+tracing = []

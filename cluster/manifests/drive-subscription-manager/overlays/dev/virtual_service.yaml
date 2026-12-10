@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: drive-subscription-manager
+spec:
+  gateways:
+    - drive-subscription-manager
+  hosts:
+    - drive-subscription-manager.minikube.127.0.0.1.nip.io
+    - drive-subscription-manager.kaidotio.dev
+  http:
+    - route:
+        - destination:
+            host: drive-subscription-manager
+            port:
+              number: 8080

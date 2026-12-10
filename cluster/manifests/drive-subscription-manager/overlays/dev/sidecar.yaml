@@ -1,0 +1,80 @@
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata:
+  name: drive-subscription-manager
+spec:
+  workloadSelector:
+    labels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: ""
+  outboundTrafficPolicy:
+    mode: REGISTRY_ONLY
+  egress:
+    - captureMode: DEFAULT
+      hosts:
+        - ./openidconnect.googleapis.com
+        - ./workspaceevents.googleapis.com
+        - ./www.googleapis.com
+        - ./drive-subscription-manager-minio.drive-subscription-manager.svc.cluster.local
+        - default/kubernetes.default.svc.cluster.local
+        - hippocampus-dev-google-oauth-bridge/hippocampus-dev-google-oauth-bridge.hippocampus-dev-google-oauth-bridge.svc.cluster.local
+        - istio-system/istiod.istio-system.svc.cluster.local
+        - otel/otel-agent.otel.svc.cluster.local
+---
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata:
+  name: renew
+spec:
+  workloadSelector:
+    labels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: renew
+  outboundTrafficPolicy:
+    mode: REGISTRY_ONLY
+  egress:
+    - captureMode: DEFAULT
+      hosts:
+        - ./workspaceevents.googleapis.com
+        - ./drive-subscription-manager-minio.drive-subscription-manager.svc.cluster.local
+        - hippocampus-dev-google-oauth-bridge/hippocampus-dev-google-oauth-bridge.hippocampus-dev-google-oauth-bridge.svc.cluster.local
+        - istio-system/istiod.istio-system.svc.cluster.local
+        - otel/otel-agent.otel.svc.cluster.local
+---
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata:
+  name: dispatch
+spec:
+  workloadSelector:
+    labels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: dispatch
+  outboundTrafficPolicy:
+    mode: REGISTRY_ONLY
+  egress:
+    - captureMode: DEFAULT
+      hosts:
+        - ./oauth2.googleapis.com
+        - ./sheets.googleapis.com
+        - ./drive-subscription-manager-minio.drive-subscription-manager.svc.cluster.local
+        - istio-system/istiod.istio-system.svc.cluster.local
+        - otel/otel-agent.otel.svc.cluster.local
+---
+apiVersion: networking.istio.io/v1
+kind: Sidecar
+metadata:
+  name: mc
+spec:
+  workloadSelector:
+    labels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: mc
+  outboundTrafficPolicy:
+    mode: REGISTRY_ONLY
+  egress:
+    - captureMode: DEFAULT
+      hosts:
+        - ./drive-subscription-manager-minio.drive-subscription-manager.svc.cluster.local
+        - istio-system/istiod.istio-system.svc.cluster.local
+        - otel/otel-agent.otel.svc.cluster.local

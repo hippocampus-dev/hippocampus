@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pubsub-ingress
+spec:
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels: &labels
+      app.kubernetes.io/component: pubsub-ingress
+  template:
+    metadata:
+      labels:
+        <<: *labels
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: pubsub-ingress
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            runAsUser: 65532
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          image: ghcr.io/hippocampus-dev/hippocampus/pubsub-ingress
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: /mnt/credentials/credentials.json
+            # SinkBinding mounts the OIDC token at /oidc/token without naming it in any environment variable: https://knative.dev/docs/eventing/features/sender-identity/
+            - name: K_OIDC_TOKEN_PATH
+              value: /oidc/token
+            - name: GOMAXPROCS
+              valueFrom:
+                resourceFieldRef:
+                  resource: limits.cpu
+            - name: GOMEMLIMIT
+              valueFrom:
+                resourceFieldRef:
+                  resource: limits.memory
+          volumeMounts:
+            - name: credentials
+              mountPath: /mnt/credentials
+              readOnly: true
+      volumes:
+        - name: credentials
+          secret:
+            secretName: pubsub-ingress
+            items:
+              - key: GOOGLE_CREDENTIALS_JSON
+                path: credentials.json

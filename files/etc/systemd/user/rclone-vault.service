@@ -1,0 +1,12 @@
+[Unit]
+
+[Service]
+Type=notify
+Restart=always
+RestartSec=5
+
+ExecStart=%h/bin/vault mount
+ExecStopPost=-/usr/bin/fusermount3 -uz /mnt/vault
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: ruler-manifest-controller
+
+resources:
+- service_account.yaml
+- cluster_role.yaml
+- cluster_role_binding.yaml
+- role.yaml
+- role_binding.yaml
+- deployment.yaml
+- pod_disruption_budget.yaml
+- crd
+images:
+- digest: sha256:2bd78962d94a2f38eb01d8a8c1b7c96cc3e9e8632ccd42511d45d091eb80b9c6
+  name: ghcr.io/hippocampus-dev/hippocampus/ruler-manifest-controller
+  newName: ghcr.io/hippocampus-dev/hippocampus/ruler-manifest-controller

@@ -1,0 +1,23 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: drive-subscription-manager
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: ""
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: dispatch
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: dispatch
+  mtls:
+    mode: STRICT

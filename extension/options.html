@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>hippocampus</title>
+</head>
+<body>
+    <h1>Settings</h1>
+
+    <h2>Slack Reaction Shortcuts</h2>
+    <p>Press the prefix key with a bound key to react to the latest Slack message with that emoji.</p>
+    <label for="slack-prefix-key">Prefix Key:</label>
+    <select id="slack-prefix-key">
+        <option value="ctrl">Ctrl</option>
+        <option value="alt">Alt</option>
+        <option value="ctrl+shift">Ctrl+Shift</option>
+        <option value="ctrl+alt">Ctrl+Alt</option>
+        <option value="alt+shift">Alt+Shift</option>
+        <option value="ctrl+shift+alt">Ctrl+Shift+Alt</option>
+    </select>
+    <table>
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Emoji Name</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="slack-emoji-bindings">
+        </tbody>
+    </table>
+    <button type="button" id="slack-add-binding">Add Binding</button>
+
+    <h2>Tab Auto-Close</h2>
+    <p>Close background tabs opened from pages whose URL matches a pattern (e.g., *.example.com/*, https://github.com/*).</p>
+    <form id="url-pattern-form">
+        <input type="text" id="new-url-pattern" placeholder="Enter URL pattern">
+        <button type="submit">Add Pattern</button>
+    </form>
+    <ul id="url-patterns-list">
+    </ul>
+
+    <h2>Auto Update</h2>
+    <p>Overwrite the selected extension directory with the extension files on GitHub.</p>
+    <label for="auto-update-authorization">Authorization Header:</label>
+    <input type="password" id="auto-update-authorization" placeholder="Bearer github_pat_...">
+    <button type="button" id="auto-update-select-directory">Select Extension Directory</button>
+    <button type="button" id="auto-update-grant-permission" hidden>Grant Permission</button>
+
+    <h2>YouTube Blocked Channels</h2>
+    <p>Channels hidden with the Block button on YouTube.</p>
+    <ul id="youtube-blocked-channels">
+    </ul>
+
+    <script type="module" src="options.js"></script>
+</body>
+</html>

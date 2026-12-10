@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "translation-overlay",
+  "description": "Capability for the translation overlay window",
+  "windows": ["translation-overlay"],
+  "permissions": ["core:event:default", "core:window:allow-start-dragging"]
+}

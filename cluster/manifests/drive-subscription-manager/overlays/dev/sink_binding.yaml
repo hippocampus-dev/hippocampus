@@ -1,0 +1,14 @@
+apiVersion: sources.knative.dev/v1
+kind: SinkBinding
+metadata:
+  name: pubsub-ingress
+spec:
+  subject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: drive-subscription-manager-pubsub-ingress
+  sink:
+    ref:
+      apiVersion: eventing.knative.dev/v1
+      kind: Broker
+      name: default

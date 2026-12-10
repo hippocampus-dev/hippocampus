@@ -1,0 +1,10 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: pubsub-ingress
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: pubsub-ingress
+  mtls:
+    mode: STRICT

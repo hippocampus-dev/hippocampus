@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: grafana-manifest-controller
+
+resources:
+- service_account.yaml
+- cluster_role.yaml
+- cluster_role_binding.yaml
+- role.yaml
+- role_binding.yaml
+- deployment.yaml
+- pod_disruption_budget.yaml
+- crd
+
+images:
+- digest: sha256:40181d5c1820c30b745604097d8cdd6a34cafb3efe23fb433fa65a51e608c8f5
+  name: ghcr.io/hippocampus-dev/hippocampus/grafana-manifest-controller
+  newName: ghcr.io/hippocampus-dev/hippocampus/grafana-manifest-controller
