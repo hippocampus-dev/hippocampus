@@ -76,7 +76,7 @@ jobs:
           EOF
 
           echo '{"port":0}' > ${{ runner.temp }}/codex-home/${{ github.run_id }}.json
-      - uses: openai/codex-action@v1.14
+      - uses: openai/codex-action@v1.15
         with:
           codex-home: ${{ runner.temp }}/codex-home
           allow-bots: true
