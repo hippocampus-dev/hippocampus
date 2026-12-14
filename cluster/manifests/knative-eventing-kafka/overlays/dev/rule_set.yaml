@@ -1,0 +1,12 @@
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: knative-eventing-kafka.alerts.rules
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: knative-eventing-kafka.alerts.rules
+    key: knative-eventing-kafka.alerts.rules

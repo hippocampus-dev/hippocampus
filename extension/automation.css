@@ -1,0 +1,28 @@
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #e0e0e0;
+  text-align: left;
+  vertical-align: top;
+}
+
+#rows td {
+  max-width: 320px;
+  overflow-wrap: break-word;
+}
+
+td.running {
+  color: #1a73e8;
+}
+
+td.done {
+  color: #188038;
+}
+
+td.failed,
+#columns.failed {
+  color: #d93025;
+}

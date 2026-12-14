@@ -1,0 +1,64 @@
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: system.alerts.rules
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: system.alerts.rules
+    key: system.alerts.rules
+---
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: kube-apiserver.alerts.rules
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: kube-apiserver.alerts.rules
+    key: kube-apiserver.alerts.rules
+---
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: record.rules
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: record.rules
+    key: record.rules
+---
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: cilium.alerts.rules
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: cilium.alerts.rules
+    key: cilium.alerts.rules
+---
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: etcd.alerts.rules
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: etcd.alerts.rules
+    key: etcd.alerts.rules

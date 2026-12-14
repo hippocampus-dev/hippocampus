@@ -1,0 +1,166 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: drive-subscription-manager
+spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        sidecar.istio.io/inject: "true"
+      annotations:
+        sidecar.istio.io/proxyCPULimit: 1000m
+        sidecar.istio.io/proxyMemoryLimit: 1Gi
+        sidecar.istio.io/proxyCPU: 10m
+        sidecar.istio.io/proxyMemory: 64Mi
+    spec:
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "1"
+      topologySpreadConstraints:
+        - maxSkew: 1
+          nodeAffinityPolicy: Honor
+          nodeTaintsPolicy: Honor
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          matchLabelKeys:
+            - pod-template-hash
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: drive-subscription-manager
+              app.kubernetes.io/component: ""
+        - maxSkew: 1
+          nodeAffinityPolicy: Honor
+          nodeTaintsPolicy: Honor
+          topologyKey: topology.kubernetes.io/zone
+          #minDomains: 3
+          #whenUnsatisfiable: DoNotSchedule
+          whenUnsatisfiable: ScheduleAnyway
+          matchLabelKeys:
+            - pod-template-hash
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: drive-subscription-manager
+              app.kubernetes.io/component: ""
+      containers:
+        - name: drive-subscription-manager
+          envFrom:
+            - secretRef:
+                name: drive-subscription-manager
+          env:
+            - name: BASE_URL
+              value: https://drive-subscription-manager.kaidotio.dev
+            - name: OAUTH_BRIDGE_URL
+              value: http://hippocampus-dev-google-oauth-bridge.hippocampus-dev-google-oauth-bridge.svc.cluster.local:8080
+            - name: OAUTH_BRIDGE_PUBLIC_URL
+              value: https://hippocampus-dev-google-oauth-bridge.kaidotio.dev
+            - name: S3_BUCKET
+              value: drive-subscription-manager
+            - name: S3_ENDPOINT_URL
+              value: http://drive-subscription-manager-minio.drive-subscription-manager.svc.cluster.local:9000
+            - name: AWS_ACCESS_KEY_ID
+              value: minio
+            - name: AWS_SECRET_ACCESS_KEY
+              value: miniominio
+            - name: ALLOWED_EMAILS
+              value: kaidotio@gmail.com
+            - name: PUBSUB_TOPIC
+              value: projects/rich-gift-314809/topics/drive-events
+            - name: NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 1000m
+              memory: 32Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: drive-subscription-manager-dispatch
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        sidecar.istio.io/inject: "true"
+      annotations:
+        sidecar.istio.io/proxyCPULimit: 1000m
+        sidecar.istio.io/proxyMemoryLimit: 1Gi
+        sidecar.istio.io/proxyCPU: 10m
+        sidecar.istio.io/proxyMemory: 64Mi
+    spec:
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "1"
+      topologySpreadConstraints:
+        - maxSkew: 1
+          nodeAffinityPolicy: Honor
+          nodeTaintsPolicy: Honor
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          matchLabelKeys:
+            - pod-template-hash
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: drive-subscription-manager
+              app.kubernetes.io/component: dispatch
+        - maxSkew: 1
+          nodeAffinityPolicy: Honor
+          nodeTaintsPolicy: Honor
+          topologyKey: topology.kubernetes.io/zone
+          #minDomains: 3
+          #whenUnsatisfiable: DoNotSchedule
+          whenUnsatisfiable: ScheduleAnyway
+          matchLabelKeys:
+            - pod-template-hash
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: drive-subscription-manager
+              app.kubernetes.io/component: dispatch
+      containers:
+        - name: drive-subscription-manager
+          env:
+            - name: S3_BUCKET
+              value: drive-subscription-manager
+            - name: S3_ENDPOINT_URL
+              value: http://drive-subscription-manager-minio.drive-subscription-manager.svc.cluster.local:9000
+            - name: AWS_ACCESS_KEY_ID
+              value: minio
+            - name: AWS_SECRET_ACCESS_KEY
+              value: miniominio
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: /mnt/credentials/credentials.json
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 1000m
+              memory: 32Mi
+          volumeMounts:
+            - name: credentials
+              mountPath: /mnt/credentials
+              readOnly: true
+      volumes:
+        - name: credentials
+          secret:
+            secretName: drive-subscription-manager-dispatch
+            items:
+              - key: GOOGLE_CREDENTIALS_JSON
+                path: credentials.json

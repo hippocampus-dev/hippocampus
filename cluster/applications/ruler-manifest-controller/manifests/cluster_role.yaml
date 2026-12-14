@@ -1,0 +1,52 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: ruler-manifest-controller
+rules:
+  - apiGroups:
+      - ruler-manifest.kaidotio.github.io
+    resources:
+      - rulesets
+    verbs:
+      - get
+      - list
+      - watch
+      - update
+      - patch
+  - apiGroups:
+      - ruler-manifest.kaidotio.github.io
+    resources:
+      - rulesets/status
+    verbs:
+      - get
+      - update
+      - patch
+  - apiGroups:
+      - ruler-manifest.kaidotio.github.io
+    resources:
+      - rulesets/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - ""
+    resources:
+      - configmaps
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - ""
+    resources:
+      - services
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - ""
+    resources:
+      - events
+    verbs:
+      - create
+      - patch
