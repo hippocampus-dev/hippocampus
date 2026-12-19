@@ -39,7 +39,7 @@ jobs:
           java-version: 21
       - if: contains(needs.runner.outputs.runner, 'local')
         run: echo "GRADLE_USER_HOME=${{ runner.temp }}/gradle" >> $GITHUB_ENV
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           cache-disabled: ${{ contains(needs.runner.outputs.runner, 'local') }}
       - run: |
