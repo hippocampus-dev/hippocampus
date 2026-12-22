@@ -1,0 +1,15 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: drive-subscription-manager
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - hosts:
+        - drive-subscription-manager.minikube.127.0.0.1.nip.io
+        - drive-subscription-manager.kaidotio.dev
+      port:
+        number: 80
+        name: http
+        protocol: HTTP

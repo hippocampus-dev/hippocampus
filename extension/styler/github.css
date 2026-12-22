@@ -1,0 +1,8 @@
+.AppHeader {
+  /* GitHub colors the header text with the theme's --fgColor-default and --fgColor-muted */
+  background-color: color-mix(
+    in srgb,
+    var(--fgColor-accent) 15%,
+    var(--bgColor-inset)
+  ) !important;
+}

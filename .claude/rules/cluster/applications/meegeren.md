@@ -1,0 +1,8 @@
+---
+paths:
+  - "cluster/applications/meegeren/**"
+---
+
+* Narrow `make e2e` with `PIPELINES` and `ENDPOINTS` to the `config.yaml` entries and endpoints the change reaches, reading which of them `e2e.sh` sends each endpoint to, and leave the full run to changes every request passes through - the full run serves every entry in `config.yaml` and sends each one every request `e2e.sh` assigns it, at the per-request times `### Inpainter comparison` in `cluster/applications/meegeren/README.md` gives
+* Put a choice that decides how one endpoint runs its stages, rather than how a stage runs its model, in a setting under that endpoint's section of `Pipeline` in `cluster/applications/meegeren/meegeren/model.py` (such as `remove`) that the endpoint passes to the stage, rather than fixing it in the stage's code, in the stage's configuration or in `cluster/applications/meegeren/meegeren/settings.py`, and reject it in a `Pipeline` validator for pipelines it does not apply to - fixed in a stage's code it holds for every pipeline serving that endpoint with nothing in `config.yaml` to change it, in a stage's configuration it reads as a parameter of that stage's model, applying to every endpoint the stage serves, and in `settings.py` it is read from the environment once for the whole process, applying alike to every pipeline it serves
+* Adding an endpoint that the `quality` entry of `config.yaml` cannot serve is a change to `cluster/manifests/meegeren/overlays/dev/virtual_service.yaml` as well, routing it to an entry that can - a request no `match` names falls to `meegeren-quality`, which answers 501 for a stage it lacks, while `make e2e` sends every request to `127.0.0.1` past the routing and passes

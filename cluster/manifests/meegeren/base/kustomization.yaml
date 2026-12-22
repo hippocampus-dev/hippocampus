@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- service.yaml
+images:
+- digest: sha256:d81a0ae3bceca2175805aab1d4fdbad78bf3bc3ad8842e981bf244f63bfd3ac9
+- digest: sha256:71eef956bf1d2dfc1a4bdb7cda5ba0041f8119b3ff2c2a103ce482eb16804f93
+  name: ghcr.io/hippocampus-dev/hippocampus/meegeren
+  newName: ghcr.io/hippocampus-dev/hippocampus/meegeren

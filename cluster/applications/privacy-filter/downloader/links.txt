@@ -1,0 +1,8 @@
+https://huggingface.co/openai/privacy-filter/resolve/7ffa9a043d54d1be65afb281eddf0ffbe629385b/config.json
+  out=openai/privacy-filter/config.json
+https://huggingface.co/openai/privacy-filter/resolve/7ffa9a043d54d1be65afb281eddf0ffbe629385b/onnx/model_q4.onnx
+  out=openai/privacy-filter/onnx/model_q4.onnx
+https://huggingface.co/openai/privacy-filter/resolve/7ffa9a043d54d1be65afb281eddf0ffbe629385b/onnx/model_q4.onnx_data
+  out=openai/privacy-filter/onnx/model_q4.onnx_data
+https://huggingface.co/openai/privacy-filter/resolve/7ffa9a043d54d1be65afb281eddf0ffbe629385b/tokenizer.json
+  out=openai/privacy-filter/tokenizer.json

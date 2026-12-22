@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+
+set -Eeo pipefail
+trap 'echo "exit $?: $BASH_COMMAND(line $LINENO)" >&2' ERR
+
+readonly A9_HOST="Beosound-A9-5th-Gen-38109451.local"
+readonly VOLUME_STEP=1
+
+readonly STATE_DIRECTORY="${XDG_RUNTIME_DIR:-/tmp}"
+readonly PENDING_FILE="${STATE_DIRECTORY}/a9-volume.pending"
+readonly PENDING_LOCK="${STATE_DIRECTORY}/a9-volume.pending.lock"
+readonly WORKER_LOCK="${STATE_DIRECTORY}/a9-volume.worker.lock"
+
+exec 200>"$PENDING_LOCK"
+exec 201>"$WORKER_LOCK"
+
+flock 200
+pending=0
+[ -s "$PENDING_FILE" ] && pending=$(cat "$PENDING_FILE")
+echo $((pending - VOLUME_STEP)) > "$PENDING_FILE"
+flock -u 200
+
+flock -n 201 || exit 0
+
+while true; do
+  flock 200
+  delta=0
+  [ -s "$PENDING_FILE" ] && delta=$(cat "$PENDING_FILE")
+  if [ "$delta" -eq 0 ]; then
+    flock -u 201
+    flock -u 200
+    break
+  fi
+  echo 0 > "$PENDING_FILE"
+  flock -u 200
+
+  # https://github.com/bang-olufsen/mozart-open-api
+  volume_json=$(curl -fsSL --retry 5 --retry-all-errors "http://${A9_HOST}/api/v1/sound/volume")
+  current_volume=$(echo "$volume_json" | jq -re '.level.level')
+  maximum_volume=$(echo "$volume_json" | jq -re '.maximum.level')
+  new_volume=$(( current_volume + delta ))
+  if [ "$new_volume" -gt "$maximum_volume" ]; then
+    new_volume=$maximum_volume
+  fi
+  if [ "$new_volume" -lt 0 ]; then
+    new_volume=0
+  fi
+
+  curl -fsSL --retry 5 --retry-all-errors -X PUT -H "Content-Type: application/json" -d "{\"level\":${new_volume}}" "http://${A9_HOST}/api/v1/sound/volume/level" -o /dev/null
+  notify-send "A9 Volume" "$new_volume"
+done

@@ -1,0 +1,62 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: drive-subscription-manager
+spec:
+  concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 1
+  successfulJobsHistoryLimit: 3
+  startingDeadlineSeconds: 600
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 3600
+      completions: 1
+      parallelism: 1
+      completionMode: Indexed
+      backoffLimitPerIndex: 6
+      maxFailedIndexes: 1
+      podReplacementPolicy: Failed
+      podFailurePolicy:
+        rules:
+          - action: Ignore
+            onPodConditions:
+              - type: DisruptionTarget
+                status: "True"
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: drive-subscription-manager
+            app.kubernetes.io/component: renew
+        spec:
+          serviceAccountName: drive-subscription-manager
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: drive-subscription-manager
+              securityContext:
+                privileged: false
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+                readOnlyRootFilesystem: true
+                runAsUser: 65532
+                runAsNonRoot: true
+                seccompProfile:
+                  type: RuntimeDefault
+              image: ghcr.io/hippocampus-dev/hippocampus/drive-subscription-manager
+              imagePullPolicy: IfNotPresent
+              args:
+                - renew
+              env:
+                - name: GOMAXPROCS
+                  valueFrom:
+                    resourceFieldRef:
+                      resource: limits.cpu
+                - name: GOMEMLIMIT
+                  valueFrom:
+                    resourceFieldRef:
+                      resource: limits.memory

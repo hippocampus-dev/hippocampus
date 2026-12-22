@@ -1,0 +1,12 @@
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: api-priority-and-fairness.alerts.rules
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: api-priority-and-fairness.alerts.rules
+    key: api-priority-and-fairness.alerts.rules

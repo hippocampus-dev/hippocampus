@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+configurations:
+- kustomizeconfig.yaml
+
+resources:
+- flow_schemas.yaml
+- rule_set.yaml
+
+configMapGenerator:
+- files:
+  - files/api-priority-and-fairness.alerts.rules
+  name: api-priority-and-fairness.alerts.rules
+  options:
+    immutable: true

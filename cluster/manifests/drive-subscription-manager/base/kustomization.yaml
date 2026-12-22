@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- cron_job.yaml
+- deployment.yaml
+- horizontal_pod_autoscaler.yaml
+- pod_disruption_budget.yaml
+- role.yaml
+- role_binding.yaml
+- service.yaml
+- service_account.yaml
+- stateful_set.yaml
+images:
+- digest: sha256:a5b20225c8ba9e693d5983c9af609866d68abbf7f353ef53c5be132ee81fcc55
+- digest: sha256:92c887d18b7b6bed6a63acb4e7638f28a509b084c947072528c61126b0a7fb37
+  name: ghcr.io/hippocampus-dev/hippocampus/drive-subscription-manager
+  newName: ghcr.io/hippocampus-dev/hippocampus/drive-subscription-manager

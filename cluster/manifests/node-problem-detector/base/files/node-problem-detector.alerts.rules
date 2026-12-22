@@ -1,0 +1,12 @@
+groups:
+  - name: node-problem-detector
+    rules:
+      - alert: ProblemDetected
+        annotations:
+          message: |
+            {{ $labels.reason }} has been detected at {{ $labels.node }} with {{ $value }} times / 5m.
+        expr: |
+          sum(increase(problem_counter{namespace="kube-system"}[5m]) * on (namespace,pod) group_left(node) group(kube_pod_info{namespace="kube-system",node!=""}) by (node,namespace,pod)) by (reason,node) > 0
+        for: 1m
+        labels:
+          severity: critical

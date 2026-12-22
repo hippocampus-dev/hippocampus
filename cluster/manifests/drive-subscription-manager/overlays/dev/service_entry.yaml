@@ -1,0 +1,95 @@
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: oauth2.googleapis.com
+spec:
+  exportTo:
+    - .
+  hosts:
+    - oauth2.googleapis.com
+  location: MESH_EXTERNAL
+  ports:
+    - name: https
+      number: 443
+      protocol: HTTPS
+  resolution: DNS
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: openidconnect.googleapis.com
+spec:
+  exportTo:
+    - .
+  hosts:
+    - openidconnect.googleapis.com
+  location: MESH_EXTERNAL
+  ports:
+    - name: https
+      number: 443
+      protocol: HTTPS
+  resolution: DNS
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: pubsub.googleapis.com
+spec:
+  exportTo:
+    - .
+  hosts:
+    - pubsub.googleapis.com
+  location: MESH_EXTERNAL
+  ports:
+    - name: https
+      number: 443
+      protocol: HTTPS
+  resolution: DNS
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: sheets.googleapis.com
+spec:
+  exportTo:
+    - .
+  hosts:
+    - sheets.googleapis.com
+  location: MESH_EXTERNAL
+  ports:
+    - name: https
+      number: 443
+      protocol: HTTPS
+  resolution: DNS
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: workspaceevents.googleapis.com
+spec:
+  exportTo:
+    - .
+  hosts:
+    - workspaceevents.googleapis.com
+  location: MESH_EXTERNAL
+  ports:
+    - name: https
+      number: 443
+      protocol: HTTPS
+  resolution: DNS
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: www.googleapis.com
+spec:
+  exportTo:
+    - .
+  hosts:
+    - www.googleapis.com
+  location: MESH_EXTERNAL
+  ports:
+    - name: https
+      number: 443
+      protocol: HTTPS
+  resolution: DNS

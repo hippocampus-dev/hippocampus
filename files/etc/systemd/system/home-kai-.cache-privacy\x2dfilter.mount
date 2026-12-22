@@ -1,0 +1,8 @@
+[Mount]
+What=/srv/nfs/.cache/privacy-filter
+Where=/home/kai/.cache/privacy-filter
+Type=none
+Options=bind
+
+[Install]
+WantedBy=multi-user.target
