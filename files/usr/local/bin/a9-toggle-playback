@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+set -Eeo pipefail
+trap 'echo "exit $?: $BASH_COMMAND(line $LINENO)" >&2' ERR
+
+readonly A9_HOST="Beosound-A9-5th-Gen-38109451.local"
+
+# https://github.com/bang-olufsen/mozart-open-api
+state_json=$(curl -fsSL --retry 5 --retry-all-errors "http://${A9_HOST}/api/v1/playback/state")
+state=$(echo "$state_json" | jq -re '.state.value')
+
+if [ "$state" = "started" ]; then
+  curl -fsSL --retry 5 --retry-all-errors -X POST "http://${A9_HOST}/api/v1/playback/command/pause" -o /dev/null
+  notify-send "A9 Playback" "Paused"
+else
+  curl -fsSL --retry 5 --retry-all-errors -X POST "http://${A9_HOST}/api/v1/playback/command/play" -o /dev/null
+  notify-send "A9 Playback" "Resumed"
+fi

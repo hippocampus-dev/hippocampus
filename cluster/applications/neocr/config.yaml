@@ -1,0 +1,32 @@
+recognizers:
+  - name: lightonocr
+    type: lightonocr
+    model: lightonai/LightOnOCR-3-4B
+  - name: paddleocr-vl-1.8-lightonocr
+    type: fallback
+    recognizers:
+      - paddleocr-vl-1.8
+      - lightonocr
+  - name: paddleocr-vl-1.8
+    type: paddleocr-vl
+    layout_model: PaddlePaddle/PP-DocLayoutV4_safetensors
+    model: PaddlePaddle/PaddleOCR-VL-1.8
+  - name: stockmark-ocr
+    type: stockmark-ocr
+    model: stockmark/Stockmark-OCR
+  - name: paddleocr-vl-1.8-stockmark-ocr
+    type: kana
+    recognizer: paddleocr-vl-1.8
+    japanese: stockmark-ocr
+  - name: lightonocr-fp8
+    type: lightonocr
+    model: lightonai/LightOnOCR-3-4B
+    longest_edge: 1024
+    max_new_tokens: 1024
+    gpu_memory_utilization: 0.35
+    vllm:
+      quantization: fp8
+  - name: paddleocr-vl-1.8-stockmark-ocr-lightonocr
+    type: figures
+    recognizer: paddleocr-vl-1.8-stockmark-ocr
+    figures: lightonocr-fp8

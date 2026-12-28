@@ -1,0 +1,28 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: neocr
+spec:
+  gateways:
+    - mesh
+  hosts:
+    - neocr.neocr.svc.cluster.local
+  http:
+    - match:
+        - queryParams:
+            recognizer:
+              exact: lightonocr
+      rewrite:
+        authority: neocr-lightonocr.neocr.svc.cluster.local
+      route:
+        - destination:
+            host: cluster-local-gateway.istio-gateways.svc.cluster.local
+            port:
+              number: 80
+    - rewrite:
+        authority: neocr-paddleocr-vl-stockmark-ocr-lightonocr.neocr.svc.cluster.local
+      route:
+        - destination:
+            host: cluster-local-gateway.istio-gateways.svc.cluster.local
+            port:
+              number: 80

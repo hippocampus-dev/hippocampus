@@ -1,0 +1,15 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: default
+spec:
+  exportTo:
+    - "*"
+  host: "*.svc.cluster.local"
+  trafficPolicy:
+    # Enables locality failover only while the meshConfig in cluster/bin/deploy-istio.sh enables localityLbSetting and leaves zoneAwareLbSetting unset
+    outlierDetection:
+      consecutive5xxErrors: 0
+    retryBudget:
+      percent: 20
+      minRetryConcurrency: 3

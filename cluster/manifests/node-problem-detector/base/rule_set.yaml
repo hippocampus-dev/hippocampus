@@ -1,0 +1,12 @@
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: node-problem-detector.alerts.rules
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: node-problem-detector.alerts.rules
+    key: node-problem-detector.alerts.rules

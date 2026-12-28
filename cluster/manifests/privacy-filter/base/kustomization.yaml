@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- service.yaml
+images:
+- digest: sha256:9d77081c672dbff6aa35e5a98cf80a0abc59fc64195266f770efca0ce2d2b1a9
+  name: ghcr.io/hippocampus-dev/hippocampus/privacy-filter
+  newName: ghcr.io/hippocampus-dev/hippocampus/privacy-filter

@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: example.rules
+  namespace: monitoring
+data:
+  example.rules: |
+    groups:
+      - name: example
+        rules:
+          - alert: ExampleAlwaysFiring
+            annotations:
+              message: |
+                Example alert is firing.
+            expr: |
+              vector(1)
+            for: 1m
+            labels:
+              severity: warning
+---
+apiVersion: ruler-manifest.kaidotio.github.io/v1
+kind: RuleSet
+metadata:
+  name: example
+  namespace: monitoring
+spec:
+  rulerServiceRef:
+    name: mimir-ruler
+    namespace: mimir
+  type: mimir
+  configMapRef:
+    name: example.rules
+    key: example.rules

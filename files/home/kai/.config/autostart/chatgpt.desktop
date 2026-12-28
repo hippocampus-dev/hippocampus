@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=ChatGPT
+Exec=sh -c "/usr/bin/chatgpt & until wmctrl -x -r Chatgpt -b add,hidden; do sleep 0.2; done"
+Icon=chatgpt
+Terminal=false

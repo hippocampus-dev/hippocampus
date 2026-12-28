@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mimir
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &labels
+      app.kubernetes.io/name: mimir
+  template:
+    metadata:
+      labels:
+        <<: *labels
+    spec:
+      containers:
+        - name: mimir
+          image: ghcr.io/hippocampus-dev/hippocampus/mirror/grafana/mimir@sha256:512a8b387845c5b05c64cfcba2bad893acef214c138c47f2f744716ded01932c
+          args:
+            - -target=all
+            - -auth.multitenancy-enabled=false
+            - -ingest-storage.enabled=false
+            - -server.http-listen-port=3100
+            - -common.storage.backend=filesystem
+            - -common.storage.filesystem.dir=/tmp/mimir
+            - -ruler-storage.backend=filesystem
+            - -ruler-storage.filesystem.dir=/tmp/rules
+          ports:
+            - name: http
+              containerPort: 3100
+              protocol: TCP
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mimir
+spec:
+  selector:
+    app.kubernetes.io/name: mimir
+  ports:
+    - name: http
+      port: 3100
+      protocol: TCP
+      targetPort: http

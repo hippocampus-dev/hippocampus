@@ -1,0 +1,44 @@
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: httpbin-canary.httpbin.svc.cluster.local
+spec:
+  exportTo:
+    - istio-gateways
+  hosts:
+    - httpbin-canary.httpbin.svc.cluster.local
+  location: MESH_INTERNAL
+  ports:
+    - name: http
+      number: 8000
+      protocol: HTTP
+  resolution: STATIC
+  # Always-failing canary: nothing listens on 127.0.0.1:1
+  endpoints:
+    - address: 127.0.0.1
+      ports:
+        http: 1
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: httpbin.org
+spec:
+  exportTo:
+    - istio-gateways
+  hosts:
+    - httpbin.org
+  location: MESH_EXTERNAL
+  ports:
+    - name: http
+      number: 80
+      protocol: HTTP
+      targetPort: 443
+  resolution: DNS
+  # Envoy applies each weight to every address the endpoint resolves to: https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/service_discovery#strict-dns
+  endpoints:
+    # Always-failing canary: nothing listens on the ingress gateway's loopback
+    - address: 127.0.0.1
+      weight: 10
+    - address: httpbin.org
+      weight: 90

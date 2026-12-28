@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- daemon_set.yaml
+images:
+- digest: sha256:78bf26f9aed1d1bc9732723af67d5381e2f753e1577cacc1f4a028677f813e42
+  name: ghcr.io/hippocampus-dev/hippocampus/ebpf-exporter
+  newName: ghcr.io/hippocampus-dev/hippocampus/ebpf-exporter

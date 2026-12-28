@@ -1,0 +1,18 @@
+apiVersion: eventing.knative.dev/v1alpha1
+kind: EventPolicy
+metadata:
+  name: cloudevents-logger
+spec:
+  to:
+    - ref:
+        apiVersion: eventing.knative.dev/v1
+        kind: Broker
+        name: cloudevents-logger
+  from:
+    # An applied EventPolicy replaces default-authorization-mode: https://knative.dev/docs/eventing/features/authorization/
+    - sub: "system:serviceaccount:knative-eventing:*"
+    - ref:
+        apiVersion: eventing.knative.dev/v1
+        kind: Trigger
+        name: cloudevents-logger
+        namespace: drive-subscription-manager

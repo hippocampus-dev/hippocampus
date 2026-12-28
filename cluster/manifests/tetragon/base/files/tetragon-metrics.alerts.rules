@@ -1,0 +1,22 @@
+groups:
+  - name: tetragon
+    rules:
+      - alert: TracingPolicyLoadFailed
+        annotations:
+          message: |
+            {{ $value }} tracing policies failed to load at {{ $labels.node }}.
+        expr: |
+          sum(tetragon_tracingpolicy_loaded{namespace="kube-system",state=~"error|load_error"} * on (namespace,pod) group_left(node) group(kube_pod_info{namespace="kube-system",node!=""}) by (node,namespace,pod)) by (node) > 0
+        for: 5m
+        labels:
+          severity: critical
+      - alert: TracingPolicyEventDetected
+        annotations:
+          message: |
+            {{ $labels.policy }} detected {{ $labels.binary }} of {{ $labels.workload }} in {{ $labels.exported_namespace }} at {{ $labels.hook }} on {{ $labels.node }}.
+        expr: |
+          # tetragon_policy_events_total has no series until the first event, so increase() alone misses it
+          sum(((increase(tetragon_policy_events_total{namespace="kube-system"}[5m]) > 0) or (tetragon_policy_events_total{namespace="kube-system"} unless ignoring(prometheus_shard,prometheus_replica) last_over_time(tetragon_policy_events_total{namespace="kube-system"}[1h] offset 5m))) * on (namespace,pod) group_left(node) group(kube_pod_info{namespace="kube-system",node!=""}) by (node,namespace,pod)) by (node,policy,hook,binary,workload,exported_namespace) > 0
+        for: 0m
+        labels:
+          severity: critical

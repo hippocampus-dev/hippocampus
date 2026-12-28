@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "translation-overlay",
+  "description": "Capability for the translation overlay window",
+  "windows": ["translation-overlay"],
+  "permissions": [
+    "core:event:default",
+    "core:window:allow-current-monitor",
+    "core:window:allow-is-visible",
+    "core:window:allow-outer-position",
+    "core:window:allow-primary-monitor",
+    "core:window:allow-set-position",
+    "core:window:allow-set-size",
+    "core:window:allow-set-size-constraints",
+    "core:window:allow-start-dragging"
+  ]
+}

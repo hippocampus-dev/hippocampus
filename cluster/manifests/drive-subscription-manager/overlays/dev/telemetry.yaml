@@ -1,0 +1,50 @@
+apiVersion: telemetry.istio.io/v1
+kind: Telemetry
+metadata:
+  name: drive-subscription-manager
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: ""
+  tracing:
+    - providers:
+        - name: otel-agent
+      randomSamplingPercentage: 100
+  metrics:
+    - providers:
+        - name: prometheus
+      reportingInterval: 15s
+  accessLogging:
+    - providers:
+        - name: envoy
+      filter:
+        expression: request.protocol != null
+      match:
+        mode: SERVER
+      disabled: true # Use a custom access log configuration
+---
+apiVersion: telemetry.istio.io/v1
+kind: Telemetry
+metadata:
+  name: dispatch
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: dispatch
+  tracing:
+    - providers:
+        - name: otel-agent
+      randomSamplingPercentage: 100
+  metrics:
+    - providers:
+        - name: prometheus
+      reportingInterval: 15s
+  accessLogging:
+    - providers:
+        - name: envoy
+      filter:
+        expression: request.protocol != null
+      match:
+        mode: SERVER

@@ -1,0 +1,124 @@
+#!/usr/bin/env -S bash -l
+
+set -Eeo pipefail
+trap 'echo "exit $?: $BASH_COMMAND(line $LINENO)" >&2' ERR
+
+readonly VFS_CACHE_MAX_SIZE=10G
+
+usage() {
+  cat <<EOS
+Usage:
+   vault put [--to DIRECTORY] <path>...
+   vault mount
+   vault <rclone arguments>
+EOS
+}
+
+strip_metadata() {
+  case "${1,,}" in
+    *.mp4 | *.mov | *.m4v | *.mkv | *.webm | *.avi)
+      # GoPro GPMF data tracks carry GPS
+      # A cross-device mv removes the original before copying (coreutils src/copy.c), so the temporary file has to share its directory
+      temporary=$(mktemp --tmpdir="$(dirname "$1")" --suffix=".${1##*.}" .vault-strip.XXXXXX)
+      trap 'rm -f "$temporary"' EXIT
+      if ffmpeg -nostdin -loglevel error -y -i "$1" -map 0 -map -0:d -map_metadata -1 -map_chapters -1 -c copy -fflags +bitexact "$temporary"; then
+        chmod --reference="$1" "$temporary"
+        touch --reference="$1" "$temporary"
+        mv "$temporary" "$1"
+      else
+        rm -f "$temporary"
+        echo "keep metadata in ${1}: ffmpeg could not remux it" 1>&2
+      fi
+      ;;
+    *.jpg | *.jpeg | *.png | *.webp | *.heic | *.heif)
+      # Without Orientation and the ICC profile a photo displays rotated or in the wrong colors
+      if ! exiftool -q -q -all= -tagsFromFile @ -Orientation -ICC_Profile -P -overwrite_original_in_place "$1"; then
+        echo "keep metadata in ${1}: exiftool could not rewrite it" 1>&2
+      fi
+      ;;
+  esac
+}
+
+# rclone obscure accepts an empty key, and everything put under it is unreadable with the real one
+if [ -z "$RAILS_MASTER_KEY" ]; then
+  echo "RAILS_MASTER_KEY is not set" 1>&2
+  exit 1
+fi
+
+# rclone.conf would keep the key on disk
+export RCLONE_CONFIG_VAULTGCS_TYPE="google cloud storage"
+export RCLONE_CONFIG_VAULTGCS_ENV_AUTH=true
+export RCLONE_CONFIG_VAULTGCS_BUCKET_POLICY_ONLY=true
+export RCLONE_CONFIG_VAULT_TYPE=crypt
+export RCLONE_CONFIG_VAULT_REMOTE=vaultgcs:kaidotio-sync/home/kai/.vault
+RCLONE_CONFIG_VAULT_PASSWORD=$(printf '%s' "$RAILS_MASTER_KEY" | rclone obscure -)
+export RCLONE_CONFIG_VAULT_PASSWORD
+
+case "$1" in
+  put)
+    shift
+    args=()
+    flags=()
+    to=""
+    while (( $# )); do
+      case "$1" in
+        --to)
+          to="$2"
+          shift 2
+          ;;
+        -h|--help)
+          usage
+          exit 0
+          ;;
+        --)
+          shift
+          break
+          ;;
+        -*|--*)
+          echo "Unsupported flag $1" 1>&2
+          exit 1
+          ;;
+        *)
+          args+=("$1")
+          shift
+          ;;
+      esac
+    done
+    args+=("$@")
+
+    status=0
+    for path in "${args[@]}"; do
+      # rclone lists through a symlinked directory that find does not descend
+      # rclone reads a relative "name:" as a remote
+      # rclone drops a trailing "." from the destination
+      path=$(realpath -e -- "$path")
+      if [ -d "$path" ]; then
+        files=$(find "$path" -type f)
+        while IFS= read -r file; do
+          strip_metadata "$file"
+        done <<< "$files"
+        rclone move --ignore-existing --delete-empty-src-dirs "$path" "vault:${to:+${to}/}$(basename "$path")"
+        find "$path" -type d -empty -delete
+      else
+        strip_metadata "$path"
+        rclone move --ignore-existing "$path" "vault:${to}"
+      fi
+      # --ignore-existing skips a name the vault already holds, exits 0 and leaves the source in place
+      if [ -e "$path" ]; then
+        echo "keep ${path}: the vault already holds that name" 1>&2
+        status=1
+      fi
+    done
+    # The GCS backend has no change notification, so the mount lists a new file only after its directory cache expires (rclone mount --help, SIGHUP)
+    if systemctl --user is-active --quiet rclone-vault.service; then
+      systemctl --user kill --signal=SIGHUP rclone-vault.service
+    fi
+    exit "$status"
+    ;;
+  mount)
+    exec rclone mount --read-only --vfs-cache-mode full --vfs-cache-max-size "$VFS_CACHE_MAX_SIZE" vault: /mnt/vault
+    ;;
+  *)
+    exec rclone "$@"
+    ;;
+esac

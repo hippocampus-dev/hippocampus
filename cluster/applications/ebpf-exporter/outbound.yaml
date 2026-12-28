@@ -1,0 +1,10 @@
+metrics:
+  counters:
+    - name: outbound_bytes_total
+      help: Bytes of IP packets that sockets of each cgroup sent through non-loopback devices
+      labels:
+        - name: cgroup
+          size: 8
+          decoders:
+            - name: uint
+            - name: cgroup

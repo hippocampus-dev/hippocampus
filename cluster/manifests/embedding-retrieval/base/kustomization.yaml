@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- deployment.yaml
+- horizontal_pod_autoscaler.yaml
+- pod_disruption_budget.yaml
+- service.yaml
+images:
+- digest: sha256:3ebf0e20eecac19c9dc2f3cecdbbb02d77fc1b0286aca791ed148f4500522352
+  name: ghcr.io/hippocampus-dev/hippocampus/embedding-retrieval
+  newName: ghcr.io/hippocampus-dev/hippocampus/embedding-retrieval

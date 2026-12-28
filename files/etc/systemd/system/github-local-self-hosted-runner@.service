@@ -1,0 +1,14 @@
+[Unit]
+Requires=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Restart=always
+RestartSec=60s
+
+User=kai
+WorkingDirectory=/opt/hippocampus
+ExecStart=/bin/bash -lc 'exec bash bin/github-local-self-hosted-runner.sh %i'
+
+[Install]
+WantedBy=multi-user.target

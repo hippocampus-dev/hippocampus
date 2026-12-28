@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+set -Eeo pipefail
+trap 'echo "exit $?: $BASH_COMMAND(line $LINENO)" >&2' ERR
+
+pkill -fx "display /mnt/vault/qr/65536.png" || exec display /mnt/vault/qr/65536.png

@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: drive-subscription-manager
+spec:
+  selector:
+    app.kubernetes.io/name: drive-subscription-manager
+    app.kubernetes.io/component: ""
+  ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: drive-subscription-manager-dispatch
+spec:
+  selector:
+    app.kubernetes.io/name: drive-subscription-manager
+    app.kubernetes.io/component: dispatch
+  ports:
+    # Knative resolves a Service subscriber without its port: https://github.com/knative/pkg/blob/main/resolver/addressable_resolver.go
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http

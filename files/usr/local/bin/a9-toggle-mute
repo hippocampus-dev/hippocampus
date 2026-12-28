@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+set -Eeo pipefail
+trap 'echo "exit $?: $BASH_COMMAND(line $LINENO)" >&2' ERR
+
+readonly A9_HOST="Beosound-A9-5th-Gen-38109451.local"
+
+# https://github.com/bang-olufsen/mozart-open-api
+volume_json=$(curl -fsSL --retry 5 --retry-all-errors "http://${A9_HOST}/api/v1/sound/volume")
+muted=$(echo "$volume_json" | jq -re '.muted.muted | tostring')
+
+if [ "$muted" = "true" ]; then
+  new_muted=false
+else
+  new_muted=true
+fi
+
+curl -fsSL --retry 5 --retry-all-errors -X PUT -H "Content-Type: application/json" -d "{\"muted\":${new_muted}}" "http://${A9_HOST}/api/v1/sound/volume/mute" -o /dev/null
+notify-send "A9 Volume" "Muted: ${new_muted}"

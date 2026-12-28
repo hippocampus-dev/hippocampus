@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: neocr
+  labels:
+    name: neocr
+    # neocr uses GPU
+    pod-security.kubernetes.io/enforce: baseline

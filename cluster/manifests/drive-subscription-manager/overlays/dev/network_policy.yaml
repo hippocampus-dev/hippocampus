@@ -1,0 +1,126 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+spec:
+  podSelector: {}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-envoy-stats-scrape
+spec:
+  podSelector: {}
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: prometheus
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+              app.kubernetes.io/component: ""
+      ports:
+        - protocol: TCP
+          port: 15020
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-traffic-agent
+spec:
+  podSelector:
+    matchLabels:
+      telepresence.io/workloadEnabled: "true"
+  ingress:
+    - from:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 9900
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: drive-subscription-manager
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: ""
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: istio-gateways
+          podSelector:
+            matchLabels:
+              istio: ingressgateway
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: drive-subscription-manager-dispatch
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: dispatch
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: knative-eventing
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: knative-eventing
+              app.kubernetes.io/component: kafka-broker-dispatcher
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: drive-subscription-manager-minio
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: drive-subscription-manager
+      app.kubernetes.io/component: minio
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: drive-subscription-manager
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: drive-subscription-manager
+              app.kubernetes.io/component: ""
+        - namespaceSelector:
+            matchLabels:
+              name: drive-subscription-manager
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: drive-subscription-manager
+              app.kubernetes.io/component: renew
+        - namespaceSelector:
+            matchLabels:
+              name: drive-subscription-manager
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: drive-subscription-manager
+              app.kubernetes.io/component: dispatch
+        - namespaceSelector:
+            matchLabels:
+              name: drive-subscription-manager
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: drive-subscription-manager
+              app.kubernetes.io/component: mc
+      ports:
+        - protocol: TCP
+          port: 9000

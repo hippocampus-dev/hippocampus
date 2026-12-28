@@ -1,0 +1,70 @@
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/chat_template.jinja
+  out=lightonai/LightOnOCR-3-4B/chat_template.jinja
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/config.json
+  out=lightonai/LightOnOCR-3-4B/config.json
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/generation_config.json
+  out=lightonai/LightOnOCR-3-4B/generation_config.json
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/merges.txt
+  out=lightonai/LightOnOCR-3-4B/merges.txt
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/model.safetensors
+  out=lightonai/LightOnOCR-3-4B/model.safetensors
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/preprocessor_config.json
+  out=lightonai/LightOnOCR-3-4B/preprocessor_config.json
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/processor_config.json
+  out=lightonai/LightOnOCR-3-4B/processor_config.json
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/tokenizer.json
+  out=lightonai/LightOnOCR-3-4B/tokenizer.json
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/tokenizer_config.json
+  out=lightonai/LightOnOCR-3-4B/tokenizer_config.json
+https://huggingface.co/lightonai/LightOnOCR-3-4B/resolve/b71010f095dc3735de7ee6b9969bff8f8f50b39a/vocab.json
+  out=lightonai/LightOnOCR-3-4B/vocab.json
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/added_tokens.json
+  out=PaddlePaddle/PaddleOCR-VL-1.8/added_tokens.json
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/chat_template.jinja
+  out=PaddlePaddle/PaddleOCR-VL-1.8/chat_template.jinja
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/config.json
+  out=PaddlePaddle/PaddleOCR-VL-1.8/config.json
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/generation_config.json
+  out=PaddlePaddle/PaddleOCR-VL-1.8/generation_config.json
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/model.safetensors
+  out=PaddlePaddle/PaddleOCR-VL-1.8/model.safetensors
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/preprocessor_config.json
+  out=PaddlePaddle/PaddleOCR-VL-1.8/preprocessor_config.json
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/processor_config.json
+  out=PaddlePaddle/PaddleOCR-VL-1.8/processor_config.json
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/special_tokens_map.json
+  out=PaddlePaddle/PaddleOCR-VL-1.8/special_tokens_map.json
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/tokenizer.json
+  out=PaddlePaddle/PaddleOCR-VL-1.8/tokenizer.json
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/tokenizer.model
+  out=PaddlePaddle/PaddleOCR-VL-1.8/tokenizer.model
+https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/resolve/ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f/tokenizer_config.json
+  out=PaddlePaddle/PaddleOCR-VL-1.8/tokenizer_config.json
+https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_safetensors/resolve/129c3f7aa406953441d56d443ac6883733d69f24/config.json
+  out=PaddlePaddle/PP-DocLayoutV4_safetensors/config.json
+https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_safetensors/resolve/129c3f7aa406953441d56d443ac6883733d69f24/model.safetensors
+  out=PaddlePaddle/PP-DocLayoutV4_safetensors/model.safetensors
+https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_safetensors/resolve/129c3f7aa406953441d56d443ac6883733d69f24/preprocessor_config.json
+  out=PaddlePaddle/PP-DocLayoutV4_safetensors/preprocessor_config.json
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/chat_template.jinja
+  out=stockmark/Stockmark-OCR/chat_template.jinja
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/config.json
+  out=stockmark/Stockmark-OCR/config.json
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/generation_config.json
+  out=stockmark/Stockmark-OCR/generation_config.json
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/model-00001-of-00001.safetensors
+  out=stockmark/Stockmark-OCR/model-00001-of-00001.safetensors
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/model-frozen-buffers.safetensors
+  out=stockmark/Stockmark-OCR/model-frozen-buffers.safetensors
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/model.safetensors.index.json
+  out=stockmark/Stockmark-OCR/model.safetensors.index.json
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/preprocessor_config.json
+  out=stockmark/Stockmark-OCR/preprocessor_config.json
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/processor_config.json
+  out=stockmark/Stockmark-OCR/processor_config.json
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/tokenizer.json
+  out=stockmark/Stockmark-OCR/tokenizer.json
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/tokenizer_config.json
+  out=stockmark/Stockmark-OCR/tokenizer_config.json
+https://huggingface.co/stockmark/Stockmark-OCR/resolve/194a4e22a6b495cdf47ebcaa21fe88f6039a5c58/video_preprocessor_config.json
+  out=stockmark/Stockmark-OCR/video_preprocessor_config.json

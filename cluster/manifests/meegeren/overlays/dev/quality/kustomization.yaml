@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+nameSuffix: -quality
+
+resources:
+  - ../../../base
+
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/template/metadata/labels/app.kubernetes.io~1component
+        value: quality
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: PIPELINE
+          value: quality
+      # The peaks cluster/applications/meegeren/README.md measures for the models this pipeline keeps on the GPU add up beyond the 16GB of the T4 on n1-standard-4
+      - op: replace
+        path: /spec/template/spec/nodeSelector/node.kubernetes.io~1instance-type
+        value: g2-standard-8
+    target:
+      group: serving.knative.dev
+      version: v1
+      kind: Service
+      name: meegeren

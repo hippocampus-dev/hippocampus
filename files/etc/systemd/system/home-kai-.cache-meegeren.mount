@@ -1,0 +1,8 @@
+[Mount]
+What=/srv/nfs/.cache/meegeren
+Where=/home/kai/.cache/meegeren
+Type=none
+Options=bind
+
+[Install]
+WantedBy=multi-user.target

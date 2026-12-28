@@ -1,0 +1,8 @@
+[Mount]
+What=/srv/nfs/.cache/neocr
+Where=/home/kai/.cache/neocr
+Type=none
+Options=bind
+
+[Install]
+WantedBy=multi-user.target

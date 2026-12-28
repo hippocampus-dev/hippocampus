@@ -1,0 +1,65 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: translator-redis
+spec:
+  exportTo:
+    - .
+  gateways:
+    - mesh
+  hosts:
+    - translator-redis
+  tcp:
+    - match:
+        - sourceNamespace: translator
+          sourceLabels:
+            app.kubernetes.io/name: translator
+      route:
+        - destination:
+            host: translator-redis
+            port:
+              number: 6379
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: translator-redis-haproxy-reader
+spec:
+  exportTo:
+    - .
+  gateways:
+    - mesh
+  hosts:
+    - translator-redis-haproxy-reader
+  tcp:
+    - match:
+        - sourceNamespace: translator
+          sourceLabels:
+            app.kubernetes.io/name: translator
+      route:
+        - destination:
+            host: translator-redis-haproxy-reader
+            port:
+              number: 6379
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: translator-redis-haproxy-writer
+spec:
+  exportTo:
+    - .
+  gateways:
+    - mesh
+  hosts:
+    - translator-redis-haproxy-writer
+  tcp:
+    - match:
+        - sourceNamespace: translator
+          sourceLabels:
+            app.kubernetes.io/name: translator
+      route:
+        - destination:
+            host: translator-redis-haproxy-writer
+            port:
+              number: 6379

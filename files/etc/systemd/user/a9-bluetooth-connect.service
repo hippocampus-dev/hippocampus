@@ -1,0 +1,11 @@
+[Unit]
+
+[Service]
+Type=oneshot
+
+# WirePlumber registers its A2DP endpoints only while logind reports the user active on a seat: https://gitlab.freedesktop.org/pipewire/wireplumber/-/blob/0.5.15/src/scripts/monitors/bluez.lua
+ExecStartPre=/usr/bin/bash -c 'until bluetoothctl show | grep -q 0000110a-0000-1000-8000-00805f9b34fb; do sleep 5; done'
+ExecStart=/usr/bin/bluetoothctl connect 00:09:A7:AE:B3:C1
+
+[Install]
+WantedBy=default.target
